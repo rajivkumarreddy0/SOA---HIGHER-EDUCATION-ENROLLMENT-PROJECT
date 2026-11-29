@@ -1,0 +1,526 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduFlow | Course Enrollment System</title>
+    <meta
+      name="description"
+      content="EduFlow is a modern learning portal for course discovery, enrollment, payment, and student progress tracking."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/app.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/courses.js"></script>
+    <script defer src="js/enrollment.js"></script>
+    <script defer src="js/payment.js"></script>
+  </head>
+  <body>
+    <div id="toast-container"></div>
+
+    <header class="topbar" id="topbar">
+      <div class="container navbar">
+        <div class="brand-wrap">
+          <img src="assets/EduFlowPNG.png" alt="EduFlow logo" class="brand-logo" />
+          <div>
+            <div class="brand-name">EduFlow</div>
+            <div class="brand-subtitle">Digital learning</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-link active" data-target="home">Home</button>
+          <button class="nav-link" data-target="catalog">Courses</button>
+          <button class="nav-link" data-target="about">About</button>
+          <button class="nav-link nav-link-auth" data-target="dashboard" id="dashboard-nav-btn" hidden>Dashboard</button>
+          <button class="nav-link nav-link-auth" data-target="logout" id="logout-nav-btn" hidden>Logout</button>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn btn-ghost btn-small" id="login-trigger">Login</button>
+          <button class="btn btn-primary btn-small" id="register-trigger">Register</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="home">
+        <div class="container hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Future-ready learning</span>
+            <h1>Enroll in the courses that shape your next chapter.</h1>
+            <p>
+              EduFlow brings together expert-led learning, transparent enrollment,
+              progress tracking, and seamless payments in one beautiful platform.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-scroll="catalog">Explore Courses</button>
+              <button class="btn btn-ghost" id="hero-login">Get Started</button>
+            </div>
+
+            <div class="hero-meta">
+              <div>
+                <strong>12k+</strong>
+                <span>Active learners</span>
+              </div>
+              <div>
+                <strong>200+</strong>
+                <span>Learning paths</span>
+              </div>
+              <div>
+                <strong>4.9/5</strong>
+                <span>Student rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel glow-card">
+            <div class="panel-header">
+              <span class="status-pill">Live enrollment</span>
+              <span class="mini-badge">Updated 2m ago</span>
+            </div>
+
+            <div class="course-preview">
+              <div class="preview-top">
+                <span class="tag">Trending</span>
+                <span class="price">$249</span>
+              </div>
+              <h3>Full-Stack Web Development</h3>
+              <p>Build dynamic products with modern front-end and back-end workflows.</p>
+
+              <div class="preview-stats">
+                <div><strong>8 wks</strong><span>Duration</span></div>
+                <div><strong>4.9</strong><span>Rating</span></div>
+                <div><strong>32</strong><span>Seats</span></div>
+              </div>
+
+              <div class="mini-progress">
+                <div class="mini-progress-bar" style="width: 72%"></div>
+              </div>
+              <div class="mini-progress-label">
+                <span>72% filled</span>
+                <span>9 seats left</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="stats-bar">
+          <div class="container stats-grid">
+            <div class="stat-card glow-card">
+              <span class="stat-number">92%</span>
+              <span class="stat-label">Course completion</span>
+            </div>
+            <div class="stat-card glow-card">
+              <span class="stat-number">48 hrs</span>
+              <span class="stat-label">Average weekly study</span>
+            </div>
+            <div class="stat-card glow-card">
+              <span class="stat-number">1.4k</span>
+              <span class="stat-label">New enrollments</span>
+            </div>
+            <div class="stat-card glow-card">
+              <span class="stat-number">24/7</span>
+              <span class="stat-label">Student support</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Popular choices</span>
+              <h2>Learning paths students love</h2>
+            </div>
+            <button class="btn btn-ghost" data-target="catalog">View all courses</button>
+          </div>
+          <div class="course-grid" id="featured-courses"></div>
+        </section>
+
+        <section class="container section-block features-section">
+          <div class="section-heading centered">
+            <span class="eyebrow">Why EduFlow</span>
+            <h2>Built for modern learning outcomes</h2>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card glow-card">
+              <div class="feature-icon">◎</div>
+              <h3>Structured learning</h3>
+              <p>Combines well-defined curriculum, deadlines, and guided milestones.</p>
+            </article>
+            <article class="feature-card glow-card">
+              <div class="feature-icon">◈</div>
+              <h3>Actionable insights</h3>
+              <p>Track progress, completion, and learning velocity in a single dashboard.</p>
+            </article>
+            <article class="feature-card glow-card">
+              <div class="feature-icon">◆</div>
+              <h3>Fast enrollment</h3>
+              <p>Browse, enroll, and pay without friction or confusing multi-step flows.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="container section-block about-section" id="about">
+          <div class="about-media glow-card">
+            <div class="about-visual">
+              <div class="visual-circle one"></div>
+              <div class="visual-circle two"></div>
+              <div class="visual-card">
+                <span>Mentor support</span>
+                <strong>Weekly office hours</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <span class="eyebrow">About EduFlow</span>
+            <h2>Education that feels premium, practical, and personal.</h2>
+            <p>
+              We designed EduFlow for ambitious students and modern instructors. Every
+              course is curated to support actionable goals, meaningful progress, and a
+              premium learning experience from enrollment to completion.
+            </p>
+            <ul class="check-list">
+              <li>Expert-led curriculum designed for real career growth</li>
+              <li>Flexible study paths across product, data, and design</li>
+              <li>Transparent billing and secure onboarding flows</li>
+            </ul>
+
+            <div class="hero-actions" style="margin-top: 24px;">
+              <button class="btn btn-primary" data-target="catalog">Explore Courses</button>
+              <button class="btn btn-ghost" id="about-dashboard-btn">Go to Dashboard</button>
+              <button class="btn btn-ghost" id="support-btn">Contact Support</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="catalog">
+        <div class="container page-shell">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Course catalog</span>
+              <h2>Explore all available programs</h2>
+            </div>
+            <div class="search-tools">
+              <div class="search-field">
+                <span>⌕</span>
+                <input type="text" id="catalog-search" placeholder="Search courses or instructors" />
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-bar glow-card">
+            <div class="filter-field">
+              <label for="category-filter">Category</label>
+              <select id="category-filter">
+                <option value="all">All categories</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="difficulty-filter">Difficulty</label>
+              <select id="difficulty-filter">
+                <option value="all">All levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="sort-filter">Sort by</label>
+              <select id="sort-filter">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="rating">Rating</option>
+                <option value="duration">Duration</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="course-grid" id="catalog-grid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="dashboard-page">
+        <div class="container dashboard-shell">
+          <aside class="sidebar-panel glow-card">
+            <div class="sidebar-header">
+              <div class="avatar-large" id="dashboard-avatar">A</div>
+              <div>
+                <span class="sidebar-label">Student account</span>
+                <h3 id="dashboard-name">Alex Morgan</h3>
+              </div>
+            </div>
+
+            <nav class="sidebar-menu">
+              <button class="sidebar-link active" data-dashboard="overview">Overview</button>
+              <button class="sidebar-link" data-dashboard="my-courses">My Courses</button>
+              <button class="sidebar-link" data-dashboard="activity">Activity</button>
+              <button class="sidebar-link" data-dashboard="profile">Profile</button>
+            </nav>
+
+            <button class="btn btn-danger btn-block" id="logout-btn">Logout</button>
+          </aside>
+
+          <div class="dashboard-content">
+            <div class="dashboard-section-panel active" data-section="overview" id="dashboard-overview-panel">
+              <div class="dashboard-grid metrics-grid" id="dashboard-metrics"></div>
+              <div class="dashboard-panel glow-card">
+                <div class="panel-title-row">
+                  <h3>Overview</h3>
+                  <button class="btn btn-ghost btn-small" data-target="catalog">Browse more</button>
+                </div>
+                <div id="overview-course-list"></div>
+              </div>
+            </div>
+
+            <div class="dashboard-section-panel" data-section="my-courses" id="dashboard-my-courses-panel" hidden>
+              <div class="dashboard-panel glow-card">
+                <div class="panel-title-row">
+                  <h3>My Courses</h3>
+                  <button class="btn btn-ghost btn-small" data-target="catalog">Browse courses</button>
+                </div>
+                <div id="student-course-list"></div>
+              </div>
+            </div>
+
+            <div class="dashboard-section-panel" data-section="activity" id="dashboard-activity-panel" hidden>
+              <div class="dashboard-panel glow-card">
+                <div class="panel-title-row">
+                  <h3>Recent activity</h3>
+                </div>
+                <ul class="activity-list" id="activity-list"></ul>
+              </div>
+            </div>
+
+            <div class="dashboard-section-panel" data-section="profile" id="dashboard-profile-panel" hidden>
+              <div class="dashboard-panel glow-card">
+                <div class="panel-title-row">
+                  <h3>Profile</h3>
+                </div>
+                <div class="profile-box" id="profile-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="payments-page">
+        <div class="container page-shell">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Payments</span>
+              <h2>Transaction history</h2>
+            </div>
+          </div>
+          <div id="payment-history"></div>
+        </div>
+      </section>
+
+      <section class="page" id="admin-page">
+        <div class="container page-shell">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">Admin dashboard</span>
+              <h2>Operational overview</h2>
+            </div>
+          </div>
+
+          <div class="dashboard-grid metrics-grid" id="admin-metrics"></div>
+
+          <div class="admin-layout">
+            <div class="dashboard-panel glow-card">
+              <div class="panel-title-row">
+                <h3>Manage courses</h3>
+                <button class="btn btn-primary btn-small" id="add-course-btn">Add course</button>
+              </div>
+              <div id="admin-course-table"></div>
+            </div>
+
+            <div class="dashboard-panel glow-card">
+              <div class="panel-title-row">
+                <h3>Student &amp; enrollment summary</h3>
+              </div>
+              <div id="admin-summary"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand-wrap footer-brand">
+          <img src="assets/EduFlowPNG.png" alt="EduFlow logo" class="brand-logo" />
+          <div>
+            <div class="brand-name">EduFlow</div>
+            <p>Professional education for modern learners and teams.</p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#catalog">Courses</a>
+          <a href="#about">About</a>
+          <a href="#" id="footer-login">Login</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-overlay" id="auth-modal" aria-hidden="true">
+      <div class="modal-card glow-card">
+        <button class="modal-close" id="close-auth" aria-label="Close">×</button>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth="login">Login</button>
+          <button class="auth-tab" data-auth="register">Register</button>
+        </div>
+
+        <div id="auth-feedback" class="auth-feedback"></div>
+
+        <form id="login-form" class="auth-form active">
+          <div class="field">
+            <label>Login as</label>
+            <div class="role-picker login-role-picker">
+              <button type="button" class="role-option active" data-login-role="STUDENT">Student</button>
+              <button type="button" class="role-option" data-login-role="ADMIN">Admin</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input id="login-username" type="text" placeholder="student1" required />
+          </div>
+
+          <div class="field password-field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-password" data-target="login-password">Show</button>
+          </div>
+
+          <div class="inline-row">
+            <label class="checkbox-row"><input type="checkbox" checked /> Remember me</label>
+            <button class="text-link" type="button">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+
+          <div class="auth-demo">
+            Demo: <strong>Rajiv</strong> / <strong>Rajiv@01060</strong>
+          </div>
+        </form>
+
+        <form id="register-form" class="auth-form">
+          <div class="field">
+            <label for="register-name">Full name</label>
+            <input id="register-name" type="text" placeholder="Jordan Lee" required />
+          </div>
+
+          <div class="field">
+            <label for="register-email">Email</label>
+            <input id="register-email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="register-username">Username</label>
+            <input id="register-username" type="text" placeholder="jordan.lee" required />
+          </div>
+
+          <div class="field password-field">
+            <label for="register-password">Password</label>
+            <input id="register-password" type="password" placeholder="Create a password" required />
+            <button type="button" class="toggle-password" data-target="register-password">Show</button>
+          </div>
+
+          <div class="field password-field">
+            <label for="register-confirm">Confirm password</label>
+            <input id="register-confirm" type="password" placeholder="Confirm your password" required />
+            <button type="button" class="toggle-password" data-target="register-confirm">Show</button>
+          </div>
+
+          <div class="field">
+            <label>Account type</label>
+            <div class="role-picker">
+              <button type="button" class="role-option active" data-role="STUDENT">Student</button>
+              <button type="button" class="role-option" data-role="INSTRUCTOR">Instructor</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="course-modal" aria-hidden="true">
+      <div class="modal-card wide glow-card">
+        <button class="modal-close" id="close-course-modal" aria-label="Close">×</button>
+        <div class="course-detail-layout" id="course-detail-content"></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="payment-modal" aria-hidden="true">
+      <div class="modal-card glow-card payment-modal-card">
+        <button class="modal-close" id="close-payment-modal" aria-label="Close">×</button>
+        <div class="payment-header">
+          <span class="eyebrow">Secure payment</span>
+          <h3>Complete your enrollment</h3>
+        </div>
+
+        <div class="payment-summary" id="payment-summary"></div>
+
+        <div class="payment-methods">
+          <button class="payment-method active" data-method="Card">Card</button>
+          <button class="payment-method" data-method="UPI">UPI</button>
+        </div>
+
+        <form id="payment-form">
+          <div class="field">
+            <label for="card-name">Name on card</label>
+            <input id="card-name" type="text" placeholder="Alex Morgan" required />
+          </div>
+
+          <div class="field">
+            <label for="card-number">Card number</label>
+            <input id="card-number" type="text" maxlength="19" placeholder="4242 4242 4242 4242" required />
+          </div>
+
+          <div class="split-fields">
+            <div class="field">
+              <label for="card-expiry">Expiry</label>
+              <input id="card-expiry" type="text" maxlength="5" placeholder="12/28" required />
+            </div>
+            <div class="field">
+              <label for="card-cvc">CVC</label>
+              <input id="card-cvc" type="password" maxlength="4" placeholder="123" required />
+            </div>
+          </div>
+
+          <div class="field" id="upi-field" style="display:none;">
+            <label for="upi-id">UPI ID</label>
+            <input id="upi-id" type="text" placeholder="name@upi" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Pay Now</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="success-modal" aria-hidden="true">
+      <div class="modal-card success-card glow-card">
+        <div class="success-icon">✓</div>
+        <h3>Payment successful</h3>
+        <p>Your enrollment has been confirmed and your dashboard has been updated.</p>
+        <button class="btn btn-primary" id="success-ok">Go to dashboard</button>
+      </div>
+    </div>
+  </body>
+</html>

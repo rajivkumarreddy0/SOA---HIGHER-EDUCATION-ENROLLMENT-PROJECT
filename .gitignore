@@ -1,0 +1,13 @@
+node_modules/
+target/
+dist/
+.vite/
+.settings/
+.classpath
+.project
+.env
+.env.*
+*.log
+*.class
+*.key
+*.pem
